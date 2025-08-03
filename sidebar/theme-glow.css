@@ -1,0 +1,25 @@
+/* Theme-Aware Glow Ring Colors */
+
+/* Dark Theme Glow Rings */
+body.dark-theme .bookmark-tile.open-tab::before {
+    background: linear-gradient(45deg, #60a5fa, #a78bfa);
+    opacity: 0.8;
+}
+
+body.dark-theme .bookmark-tile.active-tab::before {
+    background: linear-gradient(45deg, #fbbf24, #f59e0b, #fbbf24);
+    opacity: 0.9;
+}
+
+/* Light Theme Glow Rings */
+body.light-theme .bookmark-tile.open-tab::before {
+    background: linear-gradient(45deg, #2563eb, #7c3aed);
+    opacity: 0.6;
+}
+
+body.light-theme .bookmark-tile.active-tab::before {
+    background: linear-gradient(45deg, #f59e0b, #dc2626, #f59e0b);
+    opacity: 0.8;
+}
+
+/* Default Theme uses the base styles defined in sidebar.css */

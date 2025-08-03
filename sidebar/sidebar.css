@@ -1,0 +1,1130 @@
+/* Import Google Fonts and Material Icons */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+
+/* Theme System - CSS Custom Properties */
+:root {
+    /* Default Theme (Current Colorful Theme) */
+    --bg-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --bg-secondary: rgba(255, 255, 255, 0.95);
+    --bg-tertiary: rgba(255, 255, 255, 0.1);
+    --bg-modal: rgba(255, 255, 255, 0.95);
+    --bg-tooltip: rgba(0, 0, 0, 0.9);
+    --bg-context: rgba(255, 255, 255, 0.95);
+    --bg-tile: rgba(255, 255, 255, 0.9);
+    --bg-tile-hover: rgba(255, 255, 255, 1);
+    --bg-button: linear-gradient(135deg, #667eea, #764ba2);
+    --bg-button-secondary: rgba(255, 255, 255, 0.3);
+    --bg-footer: rgba(255, 255, 255, 0.15);
+    
+    --text-primary: #333333;
+    --text-secondary: rgba(255, 255, 255, 0.9);
+    --text-tertiary: rgba(255, 255, 255, 0.8);
+    --text-tooltip: #ffffff;
+    --text-gradient: linear-gradient(135deg, #667eea, #764ba2);
+    
+    --border-primary: rgba(255, 255, 255, 0.3);
+    --border-secondary: rgba(255, 255, 255, 0.2);
+    --border-tile: rgba(255, 255, 255, 0.2);
+    
+    --shadow-primary: 0 8px 32px rgba(0, 0, 0, 0.2);
+    --shadow-secondary: 0 4px 20px rgba(0, 0, 0, 0.15);
+    --shadow-tile: 0 4px 20px rgba(0, 0, 0, 0.1);
+    
+    --accent-primary: #667eea;
+    --accent-secondary: #764ba2;
+    --accent-danger: #ff6b6b;
+    --accent-success: #51cf66;
+}
+
+/* Dark Theme */
+.theme-dark {
+    --bg-primary: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    --bg-secondary: rgba(30, 30, 46, 0.95);
+    --bg-tertiary: rgba(255, 255, 255, 0.05);
+    --bg-modal: rgba(30, 30, 46, 0.98);
+    --bg-tooltip: rgba(0, 0, 0, 0.95);
+    --bg-context: rgba(30, 30, 46, 0.95);
+    --bg-tile: rgba(255, 255, 255, 0.05);
+    --bg-tile-hover: rgba(255, 255, 255, 0.1);
+    --bg-button: linear-gradient(135deg, #4c6ef5, #7c3aed);
+    --bg-button-secondary: rgba(255, 255, 255, 0.1);
+    --bg-footer: linear-gradient(135deg, #2d3748, #4a5568);
+    
+    --text-primary: #e2e8f0;
+    --text-secondary: rgba(255, 255, 255, 0.9);
+    --text-tertiary: rgba(255, 255, 255, 0.7);
+    --text-tooltip: #ffffff;
+    --text-gradient: linear-gradient(135deg, #4c6ef5, #7c3aed);
+    
+    --border-primary: rgba(255, 255, 255, 0.1);
+    --border-secondary: rgba(255, 255, 255, 0.05);
+    --border-tile: rgba(255, 255, 255, 0.1);
+    
+    --shadow-primary: 0 8px 32px rgba(0, 0, 0, 0.5);
+    --shadow-secondary: 0 4px 20px rgba(0, 0, 0, 0.3);
+    --shadow-tile: 0 4px 20px rgba(0, 0, 0, 0.2);
+    
+    --accent-primary: #4c6ef5;
+    --accent-secondary: #7c3aed;
+    --accent-danger: #ff6b6b;
+    --accent-success: #51cf66;
+}
+
+/* Light Theme */
+.theme-light {
+    --bg-primary: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    --bg-secondary: rgba(255, 255, 255, 0.98);
+    --bg-tertiary: rgba(0, 0, 0, 0.02);
+    --bg-modal: rgba(255, 255, 255, 0.98);
+    --bg-tooltip: rgba(0, 0, 0, 0.9);
+    --bg-context: rgba(255, 255, 255, 0.98);
+    --bg-tile: rgba(255, 255, 255, 0.8);
+    --bg-tile-hover: rgba(255, 255, 255, 1);
+    --bg-button: linear-gradient(135deg, #3b82f6, #6366f1);
+    --bg-button-secondary: rgba(0, 0, 0, 0.08);
+    --bg-footer: linear-gradient(135deg, #e2e8f0, #cbd5e1);
+    
+    --text-primary: #1e293b;
+    --text-secondary: #334155;
+    --text-tertiary: #64748b;
+    --text-tooltip: #ffffff;
+    --text-gradient: linear-gradient(135deg, #3b82f6, #6366f1);
+    
+    --border-primary: rgba(0, 0, 0, 0.1);
+    --border-secondary: rgba(0, 0, 0, 0.05);
+    --border-tile: rgba(0, 0, 0, 0.08);
+    
+    --shadow-primary: 0 8px 32px rgba(0, 0, 0, 0.08);
+    --shadow-secondary: 0 4px 20px rgba(0, 0, 0, 0.05);
+    --shadow-tile: 0 4px 20px rgba(0, 0, 0, 0.03);
+    
+    --accent-primary: #3b82f6;
+    --accent-secondary: #6366f1;
+    --accent-danger: #ef4444;
+    --accent-success: #10b981;
+}
+
+/* Global Styles */
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100vh;
+    background: var(--bg-primary);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    box-sizing: border-box;
+}
+
+/* Sidebar Container */
+.sidebar-container {
+    width: 100%;
+    height: 100vh;
+    background: var(--bg-tertiary);
+    backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    border-radius: 0;
+    font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    overflow-y: auto;
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+/* Bottom Actions */
+.bottom-actions {
+    display: flex;
+    gap: 12px;
+    padding: 16px;
+    justify-content: center;
+    align-items: center;
+}
+
+.add-bookmark-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 12px;
+    background: var(--bg-button);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    box-shadow: var(--shadow-secondary);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-primary);
+}
+
+.add-bookmark-btn:hover {
+    background: var(--bg-button-secondary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-primary);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+}
+
+.add-bookmark-btn .material-icons {
+    font-size: 20px;
+}
+
+.btn-text {
+    font-family: 'Roboto', sans-serif;
+}
+
+.settings-btn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 12px;
+    background: var(--bg-button-secondary);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-primary);
+}
+
+.settings-btn:hover {
+    background: var(--bg-button);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-secondary);
+    color: var(--text-secondary);
+}
+
+.settings-btn .material-icons {
+    font-size: 20px;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* Folder Info */
+.folder-info {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--bg-footer);
+    padding: 12px;
+    border-top: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    box-shadow: var(--shadow-secondary);
+    z-index: 100;
+}
+
+.folder-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+.bookmark-count {
+    font-size: 12px;
+    color: var(--text-tertiary);
+    font-weight: 400;
+    text-align: center;
+}
+
+/* Bottom Actions */
+.bottom-actions {
+    position: fixed;
+    bottom: 60px; /* Above folder info */
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    z-index: 99;
+}
+
+.add-bookmark-btn {
+    background: var(--bg-button);
+    border: none;
+    border-radius: 12px;
+    padding: 8px 16px;
+    color: var(--text-secondary);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: var(--shadow-secondary);
+    font-size: 14px;
+}
+
+.add-bookmark-btn:hover {
+    background: var(--bg-button);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-primary);
+}
+
+.add-bookmark-btn .material-icons {
+    font-size: 18px;
+}
+
+.add-section-btn-small {
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    opacity: 0.8;
+}
+
+.add-section-btn-small:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    opacity: 1;
+}
+
+.add-section-btn-small .material-icons {
+    font-size: 18px;
+    color: white;
+}
+
+.settings-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.settings-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.settings-btn .material-icons {
+    font-size: 20px;
+    color: white;
+}
+
+/* Section Headers */
+.section-header {
+    display: flex;
+    align-items: center;
+    padding: 6px 12px;
+    margin: 2px 20px 1px 20px;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-primary);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow-tile);
+    user-select: none;
+    min-height: 24px;
+}
+
+.section-header:hover {
+    background: var(--bg-button-secondary);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-secondary);
+}
+
+.section-toggle {
+    font-size: 16px;
+    color: var(--text-secondary);
+    margin-right: 4px;
+    transition: transform 0.3s ease;
+}
+
+.section-title {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    flex: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.section-count {
+    font-size: 9px;
+    color: var(--text-tertiary);
+    font-weight: 500;
+    margin-left: 4px;
+    opacity: 0.8;
+}
+
+/* Section Content */
+.section-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+    gap: 6px;
+    padding: 6px 24px 6px 24px;
+    transition: all 0.3s ease;
+    align-content: start;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.section-content.collapsed {
+    display: none;
+}
+
+/* Add Section Button */
+.add-section-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 16px;
+    margin: 8px 20px;
+    background: var(--bg-tertiary);
+    border: 1px dashed var(--border-primary);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(10px);
+    opacity: 0.7;
+    gap: 6px;
+}
+
+.add-section-btn:hover {
+    background: var(--bg-button-secondary);
+    opacity: 1;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-secondary);
+    border-style: solid;
+}
+
+.add-section-btn .material-icons {
+    font-size: 16px;
+    color: var(--text-secondary);
+}
+
+.add-section-btn .btn-text {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+/* Section Drag and Drop */
+.section-header.dragging {
+    opacity: 0.5;
+    transform: rotate(2deg);
+    z-index: 1000;
+}
+
+.section-header.drag-over {
+    background: var(--bg-button-secondary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-primary);
+    border-color: var(--accent-primary);
+}
+
+.section-header[draggable="true"] {
+    cursor: grab;
+}
+
+.section-header[draggable="true"]:active {
+    cursor: grabbing;
+}
+
+/* Bookmark Grid */
+.bookmark-grid {
+    flex: 1;
+    padding: 20px 0;
+    padding-bottom: 140px; /* Space for bottom actions and folder info */
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    height: calc(100vh - 40px);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+}
+
+/* Bookmark Tile - Less Prominent Default State */
+.bookmark-tile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.6);
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    position: relative;
+    width: 64px;
+    height: 64px;
+    backdrop-filter: blur(10px);
+    overflow: hidden;
+    opacity: 0.7;
+}
+
+.bookmark-tile:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    background: rgba(255, 255, 255, 0.95);
+    opacity: 1;
+}
+
+/* Tile States - Modern Glow Ring System */
+.bookmark-tile.open-tab {
+    position: relative;
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.bookmark-tile.open-tab::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    right: -4px;
+    bottom: -4px;
+    border-radius: 24px;
+    background: linear-gradient(45deg, #00ff88, #00d4ff);
+    z-index: -1;
+    opacity: 0.8;
+    animation: openTabGlow 2s ease-in-out infinite alternate;
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.4);
+}
+
+.bookmark-tile.active-tab {
+    position: relative;
+    transform: scale(1.05);
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+}
+
+.bookmark-tile.active-tab::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: -6px;
+    right: -6px;
+    bottom: -6px;
+    border-radius: 26px;
+    background: linear-gradient(45deg, #ffd700, #ff6b35, #ffd700);
+    background-size: 200% 200%;
+    z-index: -1;
+    opacity: 0.9;
+    animation: activeTabPulse 1.5s ease-in-out infinite;
+}
+
+/* Glow Ring Animations */
+@keyframes openTabGlow {
+    0% {
+        opacity: 0.5;
+        transform: scale(0.98);
+    }
+    100% {
+        opacity: 0.8;
+        transform: scale(1.02);
+    }
+}
+
+@keyframes activeTabPulse {
+    0% {
+        opacity: 0.7;
+        transform: scale(0.95);
+        background-position: 0% 50%;
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.05);
+        background-position: 100% 50%;
+    }
+    100% {
+        opacity: 0.7;
+        transform: scale(0.95);
+        background-position: 0% 50%;
+    }
+}
+
+.bookmark-tile.dragging {
+    opacity: 0.7;
+    transform: rotate(8deg) scale(0.95);
+    z-index: 1000;
+}
+
+/* Favicon */
+.bookmark-favicon {
+    width: 40px;
+    height: 40px;
+    margin: 0;
+    border-radius: 12px;
+    object-fit: cover;
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.bookmark-favicon.error {
+    background: #f8f9fa url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23666"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>') center/16px no-repeat;
+}
+
+/* Bookmark Title - Hidden for icon-only design */
+.bookmark-title {
+    display: none;
+}
+
+/* Empty State */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    margin: 20px;
+    backdrop-filter: blur(10px);
+    height: 300px;
+}
+
+.empty-state .material-icons {
+    font-size: 80px;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.empty-state p {
+    margin: 8px 0;
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+}
+
+/* Modal Styles */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: var(--bg-modal);
+    backdrop-filter: blur(20px);
+    border-radius: 24px;
+    width: 90%;
+    max-width: 420px;
+    box-shadow: var(--shadow-primary);
+    border: 1px solid var(--border-primary);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 24px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.modal-header h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.close-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    cursor: pointer;
+    color: rgba(0, 0, 0, 0.6);
+    padding: 0;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(10px);
+}
+
+.close-btn .material-icons {
+    font-size: 22px;
+}
+
+.close-btn:hover {
+    color: #ff4757;
+    background: rgba(255, 71, 87, 0.1);
+    transform: scale(1.1);
+}
+
+/* Form Styles */
+.form-group {
+    margin-bottom: 20px;
+    padding: 0 24px;
+}
+
+.form-group:first-child {
+    padding-top: 24px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 15px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    font-size: 15px;
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+    background: rgba(255, 255, 255, 0.95);
+}
+
+.folder-dropdown {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    font-size: 15px;
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    color: #333;
+}
+
+.folder-dropdown:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+    background: rgba(255, 255, 255, 0.95);
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 20px 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.form-actions button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(10px);
+}
+
+#cancelBtn, #cancelSettingsBtn, #cancelEditBtn {
+    background: rgba(255, 255, 255, 0.2);
+    color: rgba(0, 0, 0, 0.7);
+}
+
+#cancelBtn:hover, #cancelSettingsBtn:hover, #cancelEditBtn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+#saveBtn, #saveSettingsBtn, #saveEditBtn {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+#saveBtn:hover, #saveSettingsBtn:hover, #saveEditBtn:hover {
+    background: linear-gradient(135deg, #5a67d8, #6b46c1);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+}
+
+/* Delete Confirmation Modal Styles */
+.delete-content {
+    padding: 24px;
+    text-align: center;
+}
+
+.delete-icon {
+    margin-bottom: 20px;
+}
+
+.delete-icon .material-icons {
+    font-size: 64px;
+    color: #ff4757;
+    background: rgba(255, 71, 87, 0.1);
+    border-radius: 50%;
+    padding: 20px;
+    display: inline-block;
+}
+
+.delete-content p {
+    margin: 12px 0;
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.bookmark-info {
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 12px;
+    border-radius: 8px;
+    margin: 16px 0 !important;
+    word-break: break-all;
+}
+
+.warning-text {
+    font-size: 14px !important;
+    color: rgba(255, 71, 87, 0.8) !important;
+    font-weight: 500;
+}
+
+#confirmDeleteBtn {
+    background: linear-gradient(135deg, #ff4757, #ff3742);
+    color: white;
+    box-shadow: 0 4px 15px rgba(255, 71, 87, 0.4);
+}
+
+#confirmDeleteBtn:hover {
+    background: linear-gradient(135deg, #ff3742, #ff2d3a);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 71, 87, 0.6);
+}
+
+#cancelDeleteBtn {
+    background: rgba(255, 255, 255, 0.2);
+    color: rgba(0, 0, 0, 0.7);
+}
+
+#cancelDeleteBtn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+/* Bookmark Tooltip */
+.bookmark-tooltip {
+    position: fixed;
+    background: rgba(0, 0, 0, 0.9);
+    color: white;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.4;
+    max-width: 300px;
+    z-index: 1001;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    word-wrap: break-word;
+}
+
+.bookmark-tooltip.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.bookmark-tooltip .tooltip-title {
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: #ffffff;
+}
+
+.bookmark-tooltip .tooltip-url {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.8);
+    font-family: 'Courier New', monospace;
+}
+
+/* Context Menu */
+.context-menu {
+    position: fixed;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    min-width: 150px;
+    padding: 4px 0;
+    display: none;
+}
+
+.context-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: rgba(0, 0, 0, 0.8);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.context-item:hover {
+    background: rgba(102, 126, 234, 0.1);
+    color: #667eea;
+}
+
+.context-item .material-icons {
+    font-size: 18px;
+}
+
+#deleteBookmarkOption:hover {
+    background: rgba(255, 71, 87, 0.1);
+    color: #ff4757;
+}
+
+/* Drop Zone */
+.drop-zone {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,123,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    backdrop-filter: blur(2px);
+}
+
+.drop-message {
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    border: 2px dashed #007bff;
+}
+
+.drop-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+    color: #1976d2;
+}
+
+.drop-message p {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #007bff;
+}
+
+/* Drag and Drop States */
+.bookmark-tile.drag-over {
+    border-color: #007bff;
+    background: #e7f3ff;
+    transform: scale(1.05);
+}
+
+.bookmark-grid.drag-active .bookmark-tile:not(.dragging) {
+    opacity: 0.7;
+}
+
+/* Scrollbar Styling */
+.sidebar-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.sidebar-container::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+
+.sidebar-container::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Delete Modal Specific Styles */
+.delete-content {
+    padding: 24px;
+    text-align: center;
+}
+
+.delete-icon {
+    margin-bottom: 16px;
+}
+
+.delete-icon .material-icons {
+    font-size: 48px;
+    color: #ff6b6b;
+    background: rgba(255, 107, 107, 0.1);
+    border-radius: 50%;
+    padding: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.delete-content p {
+    margin: 12px 0;
+    color: #333;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.bookmark-info {
+    background: rgba(102, 126, 234, 0.1);
+    border: 1px solid rgba(102, 126, 234, 0.2);
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-weight: 500;
+    color: #667eea !important;
+    word-break: break-all;
+    margin: 16px 0;
+}
+
+.warning-text {
+    font-size: 14px !important;
+    color: #999 !important;
+    font-weight: 400 !important;
+}
+
+#confirmDeleteBtn {
+    background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#confirmDeleteBtn:hover {
+    background: linear-gradient(135deg, #ff5252, #e53935);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);
+}
+
+#cancelDeleteBtn {
+    background: rgba(255, 255, 255, 0.3);
+    color: #333;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-right: 12px;
+}
+
+#cancelDeleteBtn:hover {
+    background: rgba(255, 255, 255, 0.5);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive Design */
+@media (max-width: 200px) {
+    .bookmark-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 12px;
+    }
+    
+    .header {
+        padding: 12px;
+    }
+    
+    .header h2 {
+        font-size: 16px;
+    }
+}
+
+/* Theme-Aware Glow Ring Colors */
+
+/* Dark Theme Glow Rings */
+body.dark-theme .bookmark-tile.open-tab::before {
+    background: linear-gradient(45deg, #60a5fa, #a78bfa);
+    opacity: 0.8;
+}
+
+body.dark-theme .bookmark-tile.active-tab::before {
+    background: linear-gradient(45deg, #fbbf24, #f59e0b, #fbbf24);
+    opacity: 0.9;
+}
+
+/* Light Theme Glow Rings */
+body.light-theme .bookmark-tile.open-tab::before {
+    background: linear-gradient(45deg, #2563eb, #7c3aed);
+    opacity: 0.6;
+}
+
+body.light-theme .bookmark-tile.active-tab::before {
+    background: linear-gradient(45deg, #f59e0b, #dc2626, #f59e0b);
+    opacity: 0.8;
+}
+
+/* Default Theme uses the base styles defined above */

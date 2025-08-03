@@ -1,0 +1,32 @@
+# Development
+*.tmp
+*.temp
+*.log
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Firefox extension development
+web-ext-artifacts/
+*.xpi
+
+# Node.js (if added later)
+node_modules/
+npm-debug.log*
+package-lock.json
+yarn.lock
+
+# Windows
+desktop.ini

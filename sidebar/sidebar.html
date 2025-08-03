@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visual Bookmarks</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="sidebar.css">
+</head>
+<body>
+    <div class="sidebar-container">
+        <div id="emptyState" class="empty-state" style="display: none;">
+            <span class="material-icons">bookmark_border</span>
+            <p>No bookmarks found</p>
+            <p>Please select a bookmark folder in the settings to get started.</p>
+        </div>
+        
+        <div id="bookmarkTiles" class="bookmark-grid">
+            <!-- Bookmark tiles will be dynamically generated here -->
+        </div>
+        
+        <div class="bottom-actions">
+            <button id="addBookmarkBtn" class="add-bookmark-btn" title="Add Bookmark">
+                <span class="material-icons">add</span>
+                <span class="btn-text">Add Bookmark</span>
+            </button>
+            <button id="addSectionBtn" class="add-section-btn-small" title="Add Section">
+                <span class="material-icons">create_new_folder</span>
+            </button>
+            <button id="settingsBtn" class="settings-btn" title="Settings">
+                <span class="material-icons">settings</span>
+            </button>
+        </div>
+        
+        <div class="folder-info">
+            <div class="folder-name" id="folderName">BooKmarK SideBar</div>
+            <div class="bookmark-count" id="bookmarkCount">0 bookmarks</div>
+        </div>
+    </div>
+
+    <!-- Add Bookmark Modal -->
+    <div id="addBookmarkModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Bookmark</h3>
+                <button class="close-btn" id="closeModal">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+            <form id="addBookmarkForm">
+                <div class="form-group">
+                    <label for="bookmarkTitle">Title:</label>
+                    <input type="text" id="bookmarkTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="bookmarkUrl">URL:</label>
+                    <input type="url" id="bookmarkUrl" required>
+                </div>
+                <div class="form-group">
+                    <label for="customIcon">Custom Icon URL (optional):</label>
+                    <input type="url" id="customIcon" placeholder="Leave empty to auto-fetch favicon">
+                </div>
+                <div class="form-actions">
+                    <button type="button" id="cancelBtn">Cancel</button>
+                    <button type="submit" id="saveBtn">Save Bookmark</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Settings</h3>
+                <button class="close-btn" id="closeSettingsModal">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+            <form id="settingsForm">
+                <div class="form-group">
+                    <label for="folderSelect">Bookmark Folder:</label>
+                    <select id="folderSelect" class="folder-dropdown">
+                        <option value="">Loading folders...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="themeSelect">Theme:</label>
+                    <select id="themeSelect" class="folder-dropdown">
+                        <option value="default">Default (Colorful)</option>
+                        <option value="dark">Dark</option>
+                        <option value="light">Light</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" id="cancelSettingsBtn">Cancel</button>
+                    <button type="submit" id="saveSettingsBtn">Save Settings</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Bookmark Modal -->
+    <div id="editBookmarkModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Bookmark</h3>
+                <button class="close-btn" id="closeEditModal">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+            <form id="editBookmarkForm">
+                <div class="form-group">
+                    <label for="editBookmarkTitle">Title:</label>
+                    <input type="text" id="editBookmarkTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="editBookmarkUrl">URL:</label>
+                    <input type="url" id="editBookmarkUrl" required>
+                </div>
+                <div class="form-group">
+                    <label for="editCustomIcon">Custom Icon URL (optional):</label>
+                    <input type="url" id="editCustomIcon" placeholder="Leave empty to auto-fetch favicon">
+                </div>
+                <div class="form-actions">
+                    <button type="button" id="cancelEditBtn">Cancel</button>
+                    <button type="submit" id="saveEditBtn">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteConfirmModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Delete Bookmark</h3>
+                <button class="close-btn" id="closeDeleteModal">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+            <div class="delete-content">
+                <div class="delete-icon">
+                    <span class="material-icons">warning</span>
+                </div>
+                <p>Are you sure you want to delete this bookmark?</p>
+                <p class="bookmark-info" id="deleteBookmarkInfo"></p>
+                <p class="warning-text">This action cannot be undone.</p>
+            </div>
+            <div class="form-actions">
+                <button type="button" id="cancelDeleteBtn">Cancel</button>
+                <button type="button" id="confirmDeleteBtn">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bookmark Tooltip -->
+    <div id="bookmarkTooltip" class="bookmark-tooltip">
+        <div class="tooltip-title" id="tooltipTitle"></div>
+        <div class="tooltip-url" id="tooltipUrl"></div>
+    </div>
+
+    <!-- Context Menu -->
+    <div id="contextMenu" class="context-menu" style="display: none;">
+        <div class="context-item" id="editBookmarkOption">
+            <span class="material-icons">edit</span>
+            <span>Edit Bookmark</span>
+        </div>
+        <div class="context-item" id="deleteBookmarkOption">
+            <span class="material-icons">delete</span>
+            <span>Delete Bookmark</span>
+        </div>
+    </div>
+
+    <!-- Drop Zone Overlay -->
+    <div id="dropZone" class="drop-zone" style="display: none;">
+        <div class="drop-message">
+            <span class="material-icons drop-icon">bookmark_add</span>
+            <p>Drop tab here to add bookmark</p>
+        </div>
+    </div>
+
+    <script src="sidebar.js"></script>
+</body>
+</html>

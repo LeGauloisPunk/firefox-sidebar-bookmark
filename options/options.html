@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visual Bookmark Sidebar - Settings</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="options.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Visual Bookmark Sidebar Settings</h1>
+            <p class="subtitle">Configure your bookmark folder and display preferences</p>
+        </header>
+
+        <main class="main-content">
+            <section class="settings-section">
+                <h2>Bookmark Folder Selection</h2>
+                <p class="description">
+                    Choose which bookmark folder to display in the sidebar. 
+                    All bookmarks from this folder and its subfolders will be shown.
+                </p>
+                
+                <div class="folder-selection">
+                    <label for="folderSelect">Select Bookmark Folder:</label>
+                    <select id="folderSelect" class="folder-dropdown">
+                        <option value="">Loading folders...</option>
+                    </select>
+                    <button id="refreshFolders" class="refresh-btn" title="Refresh folder list">
+                        <span class="material-icons">refresh</span>
+                    </button>
+                </div>
+
+                <div class="current-folder-info" id="currentFolderInfo" style="display: none;">
+                    <div class="info-card">
+                        <h3>Current Folder</h3>
+                        <div class="folder-details">
+                            <div class="folder-name" id="selectedFolderName">-</div>
+                            <div class="folder-stats">
+                                <span id="bookmarkCount">0</span> bookmarks found
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="folder-actions">
+                    <button id="createFolderBtn" class="secondary-btn">Create New Folder</button>
+                    <button id="saveSettingsBtn" class="primary-btn">Save Settings</button>
+                </div>
+            </section>
+
+            <section class="settings-section">
+                <h2>Display Options</h2>
+                <div class="option-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="showTooltips" checked>
+                        <span class="checkmark"></span>
+                        Show URL tooltips on hover
+                    </label>
+                </div>
+                <div class="option-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="autoRefresh" checked>
+                        <span class="checkmark"></span>
+                        Auto-refresh when bookmarks change
+                    </label>
+                </div>
+            </section>
+
+            <section class="settings-section">
+                <h2>About</h2>
+                <div class="about-info">
+                    <p><strong>Visual Bookmark Sidebar</strong> v1.0.0</p>
+                    <p>A Firefox extension for visual bookmark management with drag-and-drop support.</p>
+                    <div class="feature-list">
+                        <h4>Features:</h4>
+                        <ul>
+                            <li>Visual bookmark tiles with favicons</li>
+                            <li>Tab status highlighting</li>
+                            <li>Drag-and-drop reordering</li>
+                            <li>Quick bookmark creation</li>
+                            <li>Subfolder support</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <div class="status-message" id="statusMessage" style="display: none;"></div>
+    </div>
+
+    <!-- Create Folder Modal -->
+    <div id="createFolderModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create New Bookmark Folder</h3>
+                <button class="close-btn" id="closeCreateModal">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+            <form id="createFolderForm">
+                <div class="form-group">
+                    <label for="newFolderName">Folder Name:</label>
+                    <input type="text" id="newFolderName" placeholder="Enter folder name" required>
+                </div>
+                <div class="form-group">
+                    <label for="parentFolder">Parent Folder:</label>
+                    <select id="parentFolder" class="folder-dropdown">
+                        <option value="toolbar_____">Bookmarks Toolbar</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" id="cancelCreateBtn">Cancel</button>
+                    <button type="submit" id="createBtn">Create Folder</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="options.js"></script>
+</body>
+</html>
